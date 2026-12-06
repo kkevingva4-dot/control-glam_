@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 Control de Servicios - Corporativo GLAM 👑</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#050505;color:#fff;margin:0;padding:15px;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+#sp{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:80vw;max-width:650px;opacity:.2;z-index:0;pointer-events:none;filter:drop-shadow(0 0 20px rgba(229,29,46,.8))}
+.app{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center}
+.card{background:rgba(14,14,14,.88);backdrop-filter:blur(12px);padding:20px;border-radius:12px;width:100%;max-width:380px;border:1px solid rgba(163,21,32,.6);box-shadow:0 4px 30px rgba(180,20,30,.4);margin-bottom:15px}
+.logo{display:block;margin:10px auto 15px;width:100%;max-width:200px;max-height:120px;object-fit:contain;cursor:pointer;filter:drop-shadow(0 0 8px rgba(229,29,46,.4))}
+label{font-size:12px;font-weight:bold;margin-top:10px;display:block;color:#d1d1d1}
+select,input{width:100%;padding:9px 10px;margin-top:4px;border-radius:6px;border:1px solid #444;background:rgba(22,22,22,.9);color:#fff;font-size:13px;outline:none}
+select:focus,input:focus{border-color:#e51d2e;box-shadow:0 0 5px rgba(229,29,46,.5)}
+button{cursor:pointer;font-weight:bold;border-radius:6px}
+.main{width:100%;padding:11px;margin-top:16px;border:0;background:linear-gradient(135deg,#cc1122,#8b0000);color:#fff;font-size:14px;text-transform:uppercase;box-shadow:0 3px 10px rgba(204,17,34,.4)}
+.main:hover{background:linear-gradient(135deg,#e51d2e,#a30000)}.main:disabled{opacity:.5;cursor:wait}
+.main.sm{padding:6px;font-size:12px;margin-top:8px}
+.sec{width:100%;padding:8px;margin-top:8px;background:rgba(42,42,42,.85);color:#bbb;border:1px solid #444;font-size:12px}
+.sec:hover{background:#333;color:#fff}
+.box{display:none;width:100%;margin-top:10px;padding:10px;background:rgba(20,20,20,.9);border:1px dashed #a31520;border-radius:8px}
+.list{max-height:130px;overflow-y:auto;background:#1a1a1a;border:1px solid #333;border-radius:6px;margin-top:6px;padding:4px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 8px;background:#222;border-radius:4px;margin-bottom:4px;font-size:12px;word-break:break-all}
+.it button{background:none;border:0;color:#ff5252;font-size:14px}.it .ed{color:#fc0}
+.st{margin-top:10px;text-align:center;font-weight:bold;font-size:12px;min-height:18px}
+.ms{position:relative}
+.trig{width:100%;display:flex;justify-content:space-between;gap:10px;margin-top:4px;padding:9px 12px;background:rgba(15,15,15,.9);color:#fff;border:1px solid #555;font-size:13px;text-align:left}
+.menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:50;max-height:190px;overflow-y:auto;background:#111;border:1px solid #555;border-radius:6px;padding:5px}
+.menu.on{display:block}
+.opt{display:flex;align-items:center;gap:8px;margin:0;padding:8px;font-weight:normal;font-size:12px;color:#eee;cursor:pointer;border-radius:4px}
+.opt:hover{background:rgba(163,21,32,.28)}.opt input{width:auto;margin:0}
+#crons{width:100%;max-width:1050px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:15px;padding:10px 5px}
+.cr{background:rgba(18,18,18,.92);backdrop-filter:blur(8px);border:1px solid #a31520;box-shadow:0 4px 20px rgba(180,20,30,.4);border-radius:12px;padding:16px;font-size:12px}
+.cr.fin{border-color:#f03;animation:pl 1.2s infinite alternate}.cr.fin .tm{color:#ff5252}
+@keyframes pl{from{box-shadow:0 0 10px rgba(255,0,51,.4)}to{box-shadow:0 0 25px rgba(255,0,51,.9)}}
+.ch{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding-bottom:8px;margin-bottom:10px;color:#ff5252;font-weight:bold;font-size:14px}
+.ch button{background:none;border:0;color:#ff5252;font-size:16px}
+.ti{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px;background:rgba(10,10,10,.95);border:1px solid #444;border-radius:8px}
+.tm{font-size:22px;font-weight:bold;letter-spacing:1px}
+.pz{background:#ffb300;color:#000;border:0;padding:5px 10px;font-size:11px}
+.ex{display:flex;gap:5px;margin-top:8px}.ex button{background:#2a2a2a;border:1px solid #555;color:#fff;font-size:10px;padding:4px 8px;border-radius:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;z-index:1000;backdrop-filter:blur(5px)}
+.mod{background:#121212;border:1px solid #e51d2e;box-shadow:0 0 20px rgba(229,29,46,.5);border-radius:12px;width:90%;max-width:400px;max-height:85vh;overflow-y:auto;padding:20px}
+.mh{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding-bottom:10px;margin-bottom:15px;color:#e51d2e;font-weight:bold}
+.mh button{background:none;border:0;color:#ff5252;font-size:18px}
+h4{color:#ff5252;font-size:11px;margin:15px 0 0}
+</style>
+</head>
+<body>
+<canvas id="sp"></canvas>
+<img class="wm" src="https://r2.fivemanage.com/9BPUodVNlR9j5R5oWUXn1/logo_corporativo_glam_sinbackg.png" alt="">
+<div class="app">
+ <div class="card">
+  <img class="logo" src="https://r2.fivemanage.com/9BPUodVNlR9j5R5oWUXn1/logo_corporativo_glam_sinbackg.png" alt="Corporativo GLAM" title="Clic para entrar como Admin" onclick="abrirAdmin()">
+  <label>Encargado de Bailarinas:</label><select id="encargado"></select>
+  <div id="ind">
+   <label>ID:</label><select id="zap" onchange="$('apo').value=this.value"></select>
+   <label>Apodo:</label><select id="apo" onchange="$('zap').value=this.value"></select>
+  </div>
+  <div id="grp" style="display:none">
+   <label>Chicas:</label>
+   <div class="ms"><button type="button" class="trig" onclick="$('gmenu').classList.toggle('on')"><span id="gtxt">-- Selecciona chicas --</span><span>▾</span></button><div class="menu" id="gmenu"></div></div>
+  </div>
+  <label>Tipo de Servicio:</label><select id="servicio"></select>
+  <button class="sec" id="btnG" onclick="modo()">👥 Cambiar a Registro Grupal</button>
+  <button class="main" id="btnReg" onclick="registrar()">Registrar e Iniciar Tiempo</button>
+  <div class="st" id="status"></div>
+
+  <button class="sec" onclick="toggleMenu()">⚙️ Ajustes y Gestión</button>
+  <div class="box" id="menu">
+   <button class="sec" style="margin-top:0" onclick="caja('bEnc')">👔 Gestionar Encargados</button>
+   <button class="sec" onclick="caja('bAdd')">➕ Agregar Personal</button>
+   <button class="sec" onclick="caja('bEdit')">✏️ Editar ID / Apodo</button>
+   <button class="sec" onclick="caja('bPre')">🏷️ Agregar Precios / Servicios</button>
+   <button class="sec" onclick="caja('bRes')">🔄 Reiniciar Conteos por Persona</button>
+  </div>
+
+  <div class="box sub" id="bEnc">
+   <label style="margin-top:0">Nombre del Encargado:</label><input id="eNom" placeholder="Ej: ZAID RYU MOENS">
+   <label>ID de Discord (para mención @):</label><input id="eDis" placeholder="Ej: 123456789012345678">
+   <button class="main sm" id="eBtn" onclick="guardarEnc()">GUARDAR ENCARGADO</button>
+   <div class="st" id="sEnc"></div>
+   <label>Encargados Registrados:</label><div class="list" id="lEnc"></div>
+  </div>
+  <div class="box sub" id="bAdd">
+   <label style="margin-top:0">Nueva ID:</label><input id="aId" type="number" inputmode="numeric" placeholder="Ej: 801" oninput="this.value=this.value.replace(/\D/g,'')">
+   <label>Nuevo Apodo:</label><input id="aApo" placeholder="Ej: Chloe">
+   <button class="main sm" onclick="addChica()">GUARDAR PERSONAL</button>
+   <div class="st" id="sAdd"></div>
+   <label>Personal Registrado:</label><div class="list" id="lPer"></div>
+  </div>
+  <div class="box sub" id="bEdit">
+   <label style="margin-top:0">Selecciona Registro:</label><select id="eSel" onchange="cargarEdit()"></select>
+   <label>Editar ID:</label><input id="edId" type="number" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')">
+   <label>Editar Apodo:</label><input id="edApo">
+   <button class="main sm" onclick="editChica()">Actualizar Cambios</button>
+   <div class="st" id="sEd"></div>
+  </div>
+  <div class="box sub" id="bPre">
+   <label style="margin-top:0">Nombre del Servicio:</label><input id="pNom" placeholder="Ej: PROMO VIP">
+   <label>Tiempo (en Minutos):</label><input id="pMin" type="number" inputmode="numeric" placeholder="Ej: 5">
+   <label>Precio ($):</label><input id="pVal" type="number" placeholder="Ej: 80000">
+   <button class="main sm" id="pBtn" onclick="guardarPre()">GUARDAR NUEVO PRECIO</button>
+   <div class="st" id="sPre"></div>
+   <label>Lista de Precios Actuales:</label><div class="list" id="lPre"></div>
+  </div>
+  <div class="box sub" id="bRes">
+   <label style="margin-top:0">1. Seleccionar Personal (ID / Apodo):</label><select id="rSel"></select>
+   <label>2. Cantidad a reiniciar:</label>
+   <select id="rCant"><option value="1">1 Servicio</option><option value="2">2 Servicios</option><option value="3">3 Servicios</option><option value="4">4 Servicios</option><option value="5">5 Servicios</option></select>
+   <button class="main sm" style="background:linear-gradient(135deg,#388e3c,#1b5e20)" onclick="resetPersona()">Reiniciar Seleccionado</button>
+   <div class="st" id="sRes"></div>
+  </div>
+ </div>
+ <div id="crons"></div>
+</div>
+
+<div class="ov" id="ov">
+ <div class="mod" id="mLogin">
+  <div class="mh"><span>⚙️ Panel de Gestión Admin</span><button onclick="cerrarAdmin()">✕</button></div>
+  <label>Contraseña de Administrador:</label><input type="password" id="pw" placeholder="Ingresa la clave" onkeydown="if(event.key==='Enter')login()">
+  <button class="main" onclick="login()">Ingresar</button>
+ </div>
+ <div class="mod" id="mAdmin" style="display:none">
+  <div class="mh"><span>⚙️ Panel de Gestión Admin</span><button onclick="cerrarAdmin()">✕</button></div>
+  <h4 style="margin-top:0">🔥 GESTIÓN DE PERSONAL (IDs / APODOS):</h4><div class="list" id="aPer"></div>
+  <button class="main sm" onclick="delTodo()">💥 ELIMINAR TODO EL PERSONAL</button>
+  <h4>⚠️ Reiniciar TODAS las IDs / Servicios:</h4>
+  <button class="main sm" onclick="resetTodo()">💥 REINICIAR TODO A 0</button>
+  <h4>👔 GESTIÓN DE ENCARGADOS:</h4><div class="list" id="aEnc"></div>
+  <h4>🏷️ GESTIÓN DE PRECIOS / SERVICIOS:</h4><div class="list" id="aPre"></div>
+ </div>
+</div>
+
+<script>
+// ▼▼ Pega aquí la URL de tu Apps Script (termina en /exec) ▼▼
+const API_URL = "https://script.google.com/macros/s/AKfycbzPxCLfmUTIzmID2o2izQEBY41KW8GwR-3XTQVw5u87pT16INGkGlef_q47L3Pofa_7WQ/exec";
+
+const LS = "glamTimers";
+let chicas = [], encs = [], precios = [], admin = false, clave = "", grupal = false, sel = new Set(), timers = [], editEnc = "", editPre = "", seq = Date.now();
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => "$" + Number(n).toLocaleString("en-US");
+const opts = (a, f) => a.map(f).join("");
+const vacio = '<div style="color:#777;font-size:11px;text-align:center;padding:8px">Sin registros</div>';
+function msg(id, t, ok = 1, ms = 3000) { const e = $(id); e.style.color = ok ? "#00e676" : "#ff5252"; e.textContent = t; setTimeout(() => { if (e.textContent === t) e.textContent = ""; }, ms); }
+
+async function api(accion, d = {}) {
+  if (!/^https?:/.test(API_URL)) return { status: "error", message: "⚠️ Falta pegar la URL del API en API_URL." };
+  try {
+    const r = await fetch(API_URL, { method: "POST", body: JSON.stringify({ accion, clave, ...d }) });
+    return await r.json();
+  } catch (e) { return { status: "error", message: "❌ Error de conexión: " + e.message }; }
+}
+
+async function cargar() {
+  const r = await api("init");
+  if (r.status !== "success") return msg("status", r.message || "Error al cargar datos", 0, 10000);
+  ({ chicas, encargados: encs, precios } = r);
+  pintar();
+}
+
+function pintar() {
+  $("encargado").innerHTML = opts(encs, e => `<option value="${esc(e.nombre)}">${esc(e.nombre)}</option>`);
+  $("zap").innerHTML = '<option value="">-- Selecciona ID --</option>' + opts(chicas, (c, i) => `<option value="${i}">${esc(c.zapatito)}</option>`);
+  $("apo").innerHTML = '<option value="">-- Selecciona Apodo --</option>' + opts(chicas, (c, i) => `<option value="${i}">${esc(c.apodo)}</option>`);
+  $("servicio").innerHTML = opts(precios, (p, i) => `<option value="${i}">${esc(p.nombre)} - ${p.minutos} min - ${money(p.precio)}</option>`);
+  const cs = '<option value="">-- Selecciona --</option>' + opts(chicas, (c, i) => `<option value="${i}">ID: ${esc(c.zapatito)} - ${esc(c.apodo)}</option>`);
+  $("eSel").innerHTML = cs; $("rSel").innerHTML = cs;
+  const per = c => `ID: <b>${esc(c.zapatito)}</b> - ${esc(c.apodo)}`;
+  $("lPer").innerHTML = opts(chicas, c => `<div class="it"><span>${per(c)}</span></div>`) || vacio;
+  $("lEnc").innerHTML = opts(encs, e => `<div class="it"><span>${esc(e.nombre)}</span></div>`) || vacio;
+  $("lPre").innerHTML = opts(precios, p => `<div class="it"><span><b>${esc(p.nombre)}</b> - ${money(p.precio)}<br><small style="color:#aaa">${p.minutos} min</small></span></div>`) || vacio;
+  $("aPer").innerHTML = opts(chicas, (c, i) => `<div class="it"><span>${per(c)}</span><button onclick="delChica(${i})">✕</button></div>`) || vacio;
+  $("aEnc").innerHTML = opts(encs, (e, i) => `<div class="it"><b>${esc(e.nombre)}</b><span><button class="ed" onclick="editarEnc(${i})">✏️</button><button onclick="delEnc(${i})">✕</button></span></div>`) || vacio;
+  $("aPre").innerHTML = opts(precios, (p, i) => `<div class="it"><span><b>${esc(p.nombre)}</b> (${p.minutos} min): ${money(p.precio)}</span><span><button class="ed" onclick="editarPre(${i})">✏️</button><button onclick="delPre(${i})">✕</button></span></div>`) || vacio;
+  pintarGrupo();
+}
+
+// ---------- Registro individual / grupal ----------
+function modo() {
+  grupal = !grupal;
+  $("ind").style.display = grupal ? "none" : "block"; $("grp").style.display = grupal ? "block" : "none";
+  $("btnG").textContent = grupal ? "👤 Cambiar a Registro Individual" : "👥 Cambiar a Registro Grupal";
+}
+function pintarGrupo() {
+  $("gmenu").innerHTML = opts(chicas, (c, i) => `<label class="opt"><input type="checkbox" ${sel.has(c.zapatito) ? "checked" : ""} onchange="togSel(${i},this.checked)">ID: ${esc(c.zapatito)} - ${esc(c.apodo)}</label>`);
+  textoGrupo();
+}
+function textoGrupo() { const n = sel.size; $("gtxt").textContent = n ? n + (n > 1 ? " chicas seleccionadas" : " chica seleccionada") : "-- Selecciona chicas --"; }
+function togSel(i, on) { on ? sel.add(chicas[i].zapatito) : sel.delete(chicas[i].zapatito); textoGrupo(); }
+document.addEventListener("click", e => { if (!e.target.closest(".ms")) $("gmenu").classList.remove("on"); });
+
+async function registrar() {
+  const enc = $("encargado").value, p = precios[$("servicio").value];
+  const lista = grupal ? chicas.filter(c => sel.has(c.zapatito)) : [chicas[$("zap").value]].filter(Boolean);
+  if (!enc || !p) return msg("status", "⚠️ Selecciona encargado y servicio.", 0);
+  if (!lista.length) return msg("status", grupal ? "⚠️ Selecciona al menos una chica." : "⚠️ Selecciona ID y apodo.", 0);
+  const b = $("btnReg"), s = $("status");
+  b.disabled = true; s.style.color = "#fc0"; s.textContent = `⏳ Registrando ${lista.length} servicio(s)...`;
+  const r = await api("registrar", { encargado: enc, servicio: p.nombre, minutos: p.minutos, precio: p.precio, chicas: lista.map(c => ({ zapatito: c.zapatito, apodo: c.apodo })) });
+  b.disabled = false;
+  if (r.status !== "success") return msg("status", r.message, 0, 6000);
+  r.resultados.forEach(x => { crono(enc, x.zapatito, x.apodo, p.nombre, p.minutos); sel.delete(x.zapatito); });
+  pintarGrupo();
+  msg("status", r.resultados.length === 1 ? `${r.message} - Acumulado: ${r.resultados[0].totalAcumulado}` : r.message, 1, 5000);
+}
+
+// ---------- Cronómetros (se conservan al recargar la página) ----------
+try { timers = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) {}
+function guardarT() { try { localStorage.setItem(LS, JSON.stringify(timers)); } catch (e) {} }
+function crono(enc, z, a, serv, min) {
+  timers.unshift({ id: seq++, enc, z, a, serv, fin: Date.now() + min * 60000, pausa: null, avisado: false });
+  guardarT(); dibujarT();
+}
+function dibujarT() {
+  $("crons").innerHTML = opts(timers, t => `<div class="cr" id="t${t.id}"><div class="ch"><span>⏱️ ID: ${esc(t.z)} - ${esc(t.a)}</span><button onclick="cerrarT(${t.id})">✕</button></div><div><b>Servicio:</b> ${esc(t.serv)}</div><div style="color:#aaa;font-size:11px"><b>Encargado:</b> ${esc(t.enc)}</div><div class="ti"><span class="tm">00:00</span><button class="pz" onclick="pausaT(${t.id})">${t.pausa === null ? "⏸️ PAUSAR" : "▶️ REANUDAR"}</button></div><div class="ex"><button onclick="masT(${t.id},1)">+1 min</button><button onclick="masT(${t.id},5)">+5 min</button></div></div>`);
+  tick();
+}
+function tick() {
+  const now = Date.now();
+  timers.forEach(t => {
+    const e = $("t" + t.id); if (!e) return;
+    const ms = t.pausa !== null ? t.pausa : Math.max(0, t.fin - now), s = Math.ceil(ms / 1000), fin = ms <= 0 && t.pausa === null;
+    e.querySelector(".tm").textContent = fin ? "00:00 - ¡TERMINÓ!" : String(s / 60 | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    e.classList.toggle("fin", fin);
+    if (fin && !t.avisado) { t.avisado = true; guardarT(); api("finTiempo", { apodo: t.a, zapatito: t.z, servicio: t.serv, encargado: t.enc }); }
+  });
+}
+const buscarT = id => timers.find(t => t.id === id);
+function pausaT(id) { const t = buscarT(id); if (!t) return; if (t.pausa === null) t.pausa = Math.max(0, t.fin - Date.now()); else { t.fin = Date.now() + t.pausa; t.pausa = null; } guardarT(); dibujarT(); }
+function masT(id, m) { const t = buscarT(id); if (!t) return; if (t.pausa !== null) t.pausa += m * 60000; else t.fin += m * 60000; t.avisado = false; guardarT(); tick(); }
+function cerrarT(id) { timers = timers.filter(t => t.id !== id); guardarT(); dibujarT(); }
+
+// ---------- Ajustes ----------
+function toggleMenu() { const m = $("menu"); const abrir = m.style.display !== "block"; m.style.display = abrir ? "block" : "none"; if (!abrir) caja(); }
+function caja(id) { document.querySelectorAll(".sub").forEach(c => c.style.display = "none"); if (id) $(id).style.display = "block"; }
+function abrirCaja(id) { $("menu").style.display = "block"; caja(id); }
+
+async function addChica() {
+  const id = $("aId").value.trim(), apodo = $("aApo").value.trim();
+  if (!id || !apodo) return msg("sAdd", "⚠️ Ingresa ID y Apodo", 0);
+  const r = await api("agregarChica", { id, apodo });
+  msg("sAdd", r.message, r.status === "success");
+  if (r.status === "success") { $("aId").value = $("aApo").value = ""; cargar(); }
+}
+function cargarEdit() { const c = chicas[$("eSel").value]; $("edId").value = c ? c.zapatito : ""; $("edApo").value = c ? c.apodo : ""; }
+async function editChica() {
+  const c = chicas[$("eSel").value], id = $("edId").value.trim(), ap = $("edApo").value.trim();
+  if (!c || !id || !ap) return msg("sEd", "⚠️ Selecciona un registro y completa los datos", 0);
+  const r = await api("actualizarChica", { idOriginal: c.zapatito, nuevoId: id, nuevoApodo: ap });
+  msg("sEd", r.message, r.status === "success"); cargar();
+}
+async function guardarEnc() {
+  const nombre = $("eNom").value.trim(), discordId = $("eDis").value.trim();
+  if (!nombre) return msg("sEnc", "⚠️ Ingresa el nombre del encargado", 0);
+  const r = await api(editEnc ? "actualizarEncargado" : "guardarEncargado", { original: editEnc, nombre, discordId });
+  msg("sEnc", r.message, r.status === "success");
+  if (r.status === "success") { editEnc = ""; $("eNom").value = $("eDis").value = ""; $("eBtn").textContent = "GUARDAR ENCARGADO"; cargar(); }
+}
+function editarEnc(i) { editEnc = encs[i].nombre; cerrarAdmin(); abrirCaja("bEnc"); $("eNom").value = encs[i].nombre; $("eDis").value = encs[i].discordId; $("eBtn").textContent = "ACTUALIZAR ENCARGADO"; }
+async function guardarPre() {
+  const nombre = $("pNom").value.trim().toUpperCase(), minutos = parseInt($("pMin").value), precio = parseFloat($("pVal").value);
+  if (!nombre || isNaN(minutos) || isNaN(precio)) return msg("sPre", "⚠️ Completa todos los campos correctamente", 0);
+  const r = await api(editPre ? "actualizarPrecio" : "guardarPrecio", { original: editPre, nombre, minutos, precio });
+  msg("sPre", r.message, r.status === "success");
+  if (r.status === "success") { editPre = ""; ["pNom", "pMin", "pVal"].forEach(i => $(i).value = ""); $("pBtn").textContent = "GUARDAR NUEVO PRECIO"; cargar(); }
+}
+function editarPre(i) { const p = precios[i]; editPre = p.nombre; cerrarAdmin(); abrirCaja("bPre"); $("pNom").value = p.nombre; $("pMin").value = p.minutos; $("pVal").value = p.precio; $("pBtn").textContent = "GUARDAR CAMBIOS"; }
+async function resetPersona() {
+  const c = chicas[$("rSel").value]; if (!c) return msg("sRes", "⚠️ Selecciona una persona", 0);
+  const r = await api("reiniciarPersona", { id: c.zapatito, cantidad: $("rCant").value });
+  msg("sRes", r.message, r.status === "success");
+}
+
+// ---------- Panel Admin ----------
+function abrirAdmin() { $("ov").style.display = "flex"; $("mLogin").style.display = admin ? "none" : "block"; $("mAdmin").style.display = admin ? "block" : "none"; }
+function cerrarAdmin() { $("ov").style.display = "none"; $("pw").value = ""; }
+async function login() {
+  const k = $("pw").value; if (!k) return alert("Por favor ingresa la clave");
+  const r = await api("login", { clave: k });
+  if (r.autorizado) { admin = true; clave = k; abrirAdmin(); cargar(); } else alert(r.status === "error" ? r.message : "❌ Contraseña incorrecta");
+}
+async function admAccion(accion, d, conf) { if (conf && !confirm(conf)) return; const r = await api(accion, d); alert(r.message); cargar(); }
+const delChica = i => admAccion("eliminarChica", { id: chicas[i].zapatito }, `¿Eliminar la ID ${chicas[i].zapatito}?`);
+const delTodo = () => admAccion("eliminarTodoElPersonal", {}, "⚠️ ¿Eliminar a TODO el personal registrado?");
+const delEnc = i => admAccion("eliminarEncargado", { nombre: encs[i].nombre }, "¿Eliminar este encargado?");
+const delPre = i => admAccion("eliminarPrecio", { nombre: precios[i].nombre }, `¿Eliminar este servicio/precio (${precios[i].nombre})?`);
+const resetTodo = () => admAccion("reiniciarTodo", {}, "⚠️ ¿Reiniciar TODOS los servicios activos de todas las personas a 0?");
+
+// ---------- Fondo de estrellas ----------
+const cv = $("sp"), cx = cv.getContext("2d"); let st = [];
+function rs() { cv.width = innerWidth; cv.height = innerHeight; st = Array.from({ length: cv.width * cv.height / 3000 | 0 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.5, a: Math.random(), s: .005 + Math.random() * .015 })); }
+(function d() { cx.clearRect(0, 0, cv.width, cv.height); st.forEach(s => { s.a += s.s; if (s.a > 1 || s.a < 0) s.s = -s.s; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fillStyle = `rgba(229,29,46,${Math.abs(s.a)})`; cx.fill(); }); requestAnimationFrame(d); })();
+addEventListener("resize", rs); rs();
+
+cargar(); dibujarT(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
